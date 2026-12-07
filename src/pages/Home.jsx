@@ -27,6 +27,15 @@ export default function Home() {
 
   return (
     <>
+      {/* Exhibition advertisement */}
+      <section className="home-exhibition" aria-label="Killyleagh Art Group Exhibition">
+        <img
+          src={`${pub}/images/killyleagh-exhibition.jpg`}
+          alt="Killyleagh Art Group Exhibition at St Patrick's Centre, Downpatrick, 1st to 31st December 2026"
+          className="home-exhibition__image"
+        />
+      </section>
+
       {/* Hero – pure CSS gradient, no image file needed */}
       <section className="home-hero">
         <div className="home-hero__overlay" />
