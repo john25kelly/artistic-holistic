@@ -88,6 +88,24 @@
   color: #30709c;
 }
 
+/* ─── Exhibition advertisement ──────────────────────────────────────── */
+.home-exhibition {
+  background: linear-gradient(135deg, #1a3a50 0%, #30709c 100%);
+  padding: 12px 20px;
+  text-align: center;
+}
+
+.home-exhibition__image {
+  display: block;
+  width: min(100%, 1680px);
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 6px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+}
+
 /* ─── ARTISTIC / HOLISTIC split ─────────────────────────────────────── */
 .home-split {
   display: flex;
@@ -617,6 +635,10 @@
 }
 
 @media (max-width: 600px) {
+  .home-exhibition {
+    padding: 20px 12px;
+  }
+
   .home-split { height: 260px; }
   .home-split__content h2 { font-size: 32px; letter-spacing: 4px; }
 
