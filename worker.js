@@ -1,3 +1,5 @@
+import { getAssetFromKV } from '@cloudflare/kv-asset-handler';
+
 const ALLOWED_ORIGINS = [
   'https://artistic-holistic.john25kelly.workers.dev',
   'http://localhost:3000',
@@ -71,6 +73,22 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    try {
+      return await getAssetFromKV(
+        { request, waitUntil: () => {} },
+        { ASSET_NAMESPACE: env.__STATIC_CONTENT, ASSET_MANIFEST: __STATIC_CONTENT_MANIFEST }
+      );
+    } catch (error) {
+      // Fallback to SPA entry for route refreshes like /contact
+      if (request.method === 'GET') {
+        const indexRequest = new Request(new URL('/index.html', request.url).toString(), request);
+        return getAssetFromKV(
+          { request: indexRequest, waitUntil: () => {} },
+          { ASSET_NAMESPACE: env.__STATIC_CONTENT, ASSET_MANIFEST: __STATIC_CONTENT_MANIFEST }
+        );
+      }
+
+      return jsonResponse({ error: `Asset fetch failed: ${error.message}` }, 500, corsHeaders);
+    }
   },
 };
