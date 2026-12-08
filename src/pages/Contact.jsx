@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './FineArtClasses.css';
 import './Contact.css';
 
-const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/pmccormickart@gmail.com';
+const CONTACT_API_URL = `${process.env.PUBLIC_URL || ''}/api/contact`;
 
 export default function Contact() {
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', subject: '', message: '' });
@@ -31,20 +31,19 @@ export default function Contact() {
     setSending(true);
     setSendError(false);
     try {
-      const res = await fetch(FORMSUBMIT_URL, {
+      const res = await fetch(CONTACT_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          name: `${form.firstName} ${form.lastName}`,
+          firstName: form.firstName,
+          lastName: form.lastName,
           email: form.email,
           subject: form.subject,
           message: form.message,
-          _subject: `Artistic Holistic Enquiry – ${form.subject}`,
-          _captcha: 'false',
         }),
       });
-      const data = await res.json();
-      if (data.success === 'true' || data.success === true) {
+
+      if (res.ok) {
         setSubmitted(true);
       } else {
         setSendError(true);

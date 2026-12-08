@@ -1,5 +1,6 @@
 name = "artistic-holistic"
 compatibility_date = "2024-09-23"
+main = "worker.js"
 
 # PUBLIC_URL=/ overrides the /artistic-holistic/ homepage set in package.json (that
 # prefix is only needed for GitHub Pages).
@@ -12,3 +13,6 @@ command = "REACT_APP_GOOGLE_API_KEY=AIzaSyBR-I_CqNBwFw-B1dpsVuZDlSFM57IMqME PUBL
 directory = "./build"
 not_found_handling = "single-page-application"
 
+[[send_email]]
+name = "EMAIL"
+destination_address = "pmccormickart@gmail.com"
