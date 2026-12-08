@@ -11,6 +11,7 @@ command = "REACT_APP_GOOGLE_API_KEY=AIzaSyBR-I_CqNBwFw-B1dpsVuZDlSFM57IMqME PUBL
 # The CI build step (npm run build) must run before wrangler deploy.
 [assets]
 directory = "./build"
+binding = "ASSETS"
 not_found_handling = "single-page-application"
 
 [[send_email]]
